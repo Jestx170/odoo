@@ -1,0 +1,8 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+attendance cam 2/
+data.old-backup-20260529/
+odoo-data/
+pg-data/

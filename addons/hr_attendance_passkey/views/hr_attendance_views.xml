@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Add snapshot fields and check-in method to the attendance form -->
+    <record id="view_hr_attendance_passkey_form_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.form.passkey.inherit</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='check_in']" position="after">
+                <field name="check_in_method" readonly="1"/>
+            </xpath>
+
+            <!-- Snapshot images shown only for passkey check-ins -->
+            <xpath expr="//sheet" position="inside">
+                <group string="Facial Snapshots" col="2"
+                       invisible="check_in_method != 'passkey'">
+                    <field name="check_in_snapshot"
+                           widget="image"
+                           string="Check-in"
+                           options="{'size': [320, 240]}"
+                           readonly="1"/>
+                    <field name="check_out_snapshot"
+                           widget="image"
+                           string="Check-out"
+                           options="{'size': [320, 240]}"
+                           readonly="1"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

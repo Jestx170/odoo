@@ -1,0 +1,25 @@
+services:
+  web:
+    image: odoo19-jes-web:latest
+    depends_on:
+      - db
+    ports:
+      - "8079:8069"
+    volumes:
+      - ./odoo.conf:/etc/odoo/odoo.conf
+      - ./addons:/mnt/extra-addons
+      - odoo-data:/var/lib/odoo
+  db:
+    image: postgres:15
+    ports:
+      - "5431:5432"
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+volumes:
+  odoo-data:
+  pg-data:

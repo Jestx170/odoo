@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-inherit="hr_attendance.public_kiosk_app" t-inherit-mode="extension">
+
+    <!-- Wrap Identify Manually + Passkey in a flex group so they sit together -->
+    <xpath expr="//div[hasclass('o_hr_kiosk_mode_bottom')]//button[1]" position="replace">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button t-on-click="() => this.switchDisplay('manual')" class="btn btn-light btn-lg rounded-3">
+                <i class="fa fa-user-o me-2"/>
+                <span>Identify Manually</span>
+            </button>
+            <button class="btn btn-light btn-lg rounded-3 passkey-kiosk-btn"
+                    t-on-click="openPasskeyOverlay">
+                <i class="fa fa-camera fa-lg me-2"/>
+                แสกนหน้า
+            </button>
+        </div>
+    </xpath>
+
+    <!-- Overlay rendered at root level -->
+    <xpath expr="//MainComponentsContainer" position="after">
+        <CameraPreviewOverlay t-if="passkeyOverlay and passkeyOverlay.visible"
+                               onSuccess.bind="onPasskeySuccess"
+                               onClose.bind="closePasskeyOverlay"/>
+    </xpath>
+
+</t>
+
+</templates>
